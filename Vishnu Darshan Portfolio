@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vishnu Darshan — Influencer Marketing Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --gold: #C9A84C;
+            --gold-light: #E8C97A;
+            --dark: #0D0D0D;
+            --dark2: #161616;
+            --dark3: #1F1F1F;
+            --off-white: #F5F0E8;
+            --muted: #888;
+            --accent: #C9A84C;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--dark);
+            color: var(--off-white);
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 300;
+            overflow-x: hidden;
+        }
+
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem 3rem;
+            background: rgba(13, 13, 13, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            letter-spacing: 0.05em;
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.8rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            padding: 7rem 3rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(201, 168, 76, 0.12) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-text {
+            max-width: 560px;
+        }
+
+        .hero-eyebrow {
+            font-size: 0.72rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.2s forwards;
+        }
+
+        .hero-name {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 6vw, 5.5rem);
+            font-weight: 900;
+            line-height: 1.0;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.4s forwards;
+        }
+
+        .hero-name em {
+            font-style: italic;
+            color: var(--gold);
+            display: block;
+        }
+
+        .hero-desc {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: #aaa;
+            max-width: 440px;
+            margin-bottom: 2.5rem;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.6s forwards;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.8s forwards;
+        }
+
+        .btn {
+            padding: 0.75rem 2rem;
+            font-size: 0.78rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 2px;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            display: inline-block;
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: var(--dark);
+            font-weight: 500;
+        }
+
+        .btn-gold:hover {
+            background: var(--gold-light);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid rgba(201, 168, 76, 0.4);
+            color: var(--gold);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--gold);
+            background: rgba(201, 168, 76, 0.08);
+            transform: translateY(-2px);
+        }
+
+        .hero-right {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 1.5rem;
+            opacity: 0;
+            animation: fadeIn 1s 1s forwards;
+        }
+
+        .hero-markets {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            width: 100%;
+            max-width: 320px;
+        }
+
+        .market-pill {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: var(--dark2);
+            border: 1px solid rgba(201, 168, 76, 0.15);
+            border-radius: 3px;
+            padding: 0.9rem 1.25rem;
+            transition: border-color 0.3s, transform 0.3s;
+        }
+
+        .market-pill:hover {
+            border-color: var(--gold);
+            transform: translateX(-4px);
+        }
+
+        .market-flag {
+            font-size: 1.6rem;
+        }
+
+        .market-info {
+            flex: 1;
+        }
+
+        .market-name {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--off-white);
+        }
+
+        .market-sub {
+            font-size: 0.72rem;
+            color: var(--muted);
+            margin-top: 0.1rem;
+        }
+
+        /* STATS */
+        .stats-bar {
+            background: var(--dark2);
+            border-top: 1px solid rgba(201, 168, 76, 0.1);
+            border-bottom: 1px solid rgba(201, 168, 76, 0.1);
+            padding: 2.5rem 3rem;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.72rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-top: 0.4rem;
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 6rem 3rem;
+        }
+
+        .section-eyebrow {
+            font-size: 0.7rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 0.75rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            line-height: 1.15;
+            margin-bottom: 1rem;
+        }
+
+        .section-title em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .section-divider {
+            width: 50px;
+            height: 2px;
+            background: var(--gold);
+            margin-bottom: 3rem;
+        }
+
+        /* EXPERIENCE */
+        .experience-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .exp-card {
+            background: var(--dark2);
+            border: 1px solid rgba(201, 168, 76, 0.12);
+            border-radius: 4px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: border-color 0.3s, transform 0.3s;
+        }
+
+        .exp-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s;
+        }
+
+        .exp-card:hover {
+            border-color: rgba(201, 168, 76, 0.35);
+            transform: translateY(-4px);
+        }
+
+        .exp-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .exp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.5rem;
+        }
+
+        .exp-company {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .exp-badge {
+            font-size: 0.65rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            background: rgba(201, 168, 76, 0.15);
+            color: var(--gold);
+            padding: 0.3rem 0.7rem;
+            border-radius: 2px;
+            white-space: nowrap;
+        }
+
+        .exp-role {
+            font-size: 0.8rem;
+            color: var(--gold);
+            letter-spacing: 0.05em;
+            margin-bottom: 0.3rem;
+        }
+
+        .exp-duration {
+            font-size: 0.72rem;
+            color: var(--muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .exp-highlights {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .exp-highlights li {
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #bbb;
+            padding-left: 1rem;
+            position: relative;
+        }
+
+        .exp-highlights li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+            font-size: 0.75rem;
+        }
+
+        .exp-highlights strong {
+            color: var(--off-white);
+        }
+
+        /* WHAT I DO */
+        .services-section {
+            background: var(--dark2);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .service-card {
+            border: 1px solid rgba(201, 168, 76, 0.1);
+            border-radius: 4px;
+            padding: 2rem;
+            background: var(--dark);
+            transition: border-color 0.3s, transform 0.3s;
+            position: relative;
+        }
+
+        .service-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-4px);
+        }
+
+        .service-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .service-desc {
+            font-size: 0.83rem;
+            line-height: 1.7;
+            color: #aaa;
+        }
+
+        /* SKILLS */
+        .skills-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .skills-group {
+            margin-bottom: 2rem;
+        }
+
+        .skills-group-title {
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            font-size: 0.78rem;
+            padding: 0.4rem 0.9rem;
+            border-radius: 2px;
+            border: 1px solid rgba(201, 168, 76, 0.2);
+            color: #ccc;
+            background: rgba(201, 168, 76, 0.04);
+            transition: all 0.2s;
+        }
+
+        .skill-tag:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .tools-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tool-chip {
+            font-size: 0.75rem;
+            padding: 0.35rem 0.8rem;
+            background: var(--dark3);
+            border-radius: 2px;
+            color: #aaa;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        /* MARKETS */
+        .markets-section {
+            background: var(--dark2);
+        }
+
+        .markets-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .market-card {
+            background: var(--dark);
+            border: 1px solid rgba(201, 168, 76, 0.12);
+            border-radius: 4px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            transition: border-color 0.3s, transform 0.3s;
+        }
+
+        .market-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+        }
+
+        .market-card .flag {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .market-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .market-card p {
+            font-size: 0.82rem;
+            color: #aaa;
+            line-height: 1.7;
+        }
+
+        /* CONTACT */
+        .contact-section {
+            text-align: center;
+        }
+
+        .contact-grid {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 3rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: var(--dark2);
+            border: 1px solid rgba(201, 168, 76, 0.15);
+            border-radius: 4px;
+            padding: 1rem 1.5rem;
+            text-decoration: none;
+            color: var(--off-white);
+            font-size: 0.85rem;
+            transition: all 0.3s;
+            min-width: 200px;
+        }
+
+        .contact-item:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            transform: translateY(-3px);
+        }
+
+        .contact-icon {
+            font-size: 1.2rem;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid rgba(201, 168, 76, 0.1);
+            font-size: 0.75rem;
+            color: var(--muted);
+            letter-spacing: 0.1em;
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            nav {
+                padding: 1rem 1.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 7rem 1.5rem 4rem;
+            }
+
+            .hero-right {
+                align-items: flex-start;
+                margin-top: 3rem;
+            }
+
+            .stats-bar {
+                grid-template-columns: 2fr 2fr;
+                gap: 2rem;
+                padding: 2rem 1.5rem;
+            }
+
+            section {
+                padding: 4rem 1.5rem;
+            }
+
+            .experience-grid,
+            .services-grid,
+            .markets-grid,
+            .skills-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div class="nav-logo">Vishnu Darshan</div>
+        <ul class="nav-links">
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#activations">Campaigns</a></li>
+            <li><a href="#services">What I Do</a></li>
+            <li><a href="#markets">Markets</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+        <div class="hero-text">
+            <p class="hero-eyebrow">Influencer Marketing Portfolio</p>
+            <h1 class="hero-name">Vishnu<br><em>Darshan D</em></h1>
+            <p class="hero-desc">
+                Marketing professional specializing in end-to-end influencer campaign execution, from creator outreach and negotiations to content coordination and performance analysis; across luxury and ed-tech sectors in India, the US, and Spain.
+            </p>
+            <div class="hero-ctas">
+                <a href="https://www.canva.com/design/DAHBFcqKFbs/jXj16pSF5bMRZ7lCxXbVSQ/edit?utm_content=DAHBFcqKFbs&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" target="_blank" class="btn btn-gold">View My Work</a>
+                <a href="#contact" class="btn btn-outline">Get In Touch</a>
+            </div>
+        </div>
+        <div class="hero-right">
+            <div style="font-size:0.7rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); text-align:right; margin-bottom:0.25rem;">Markets Covered</div>
+            <div class="hero-markets">
+                <div class="market-pill">
+                    <span class="market-flag">🇮🇳</span>
+                    <div class="market-info">
+                        <div class="market-name">India</div>
+                        <div class="market-sub">Luxury, Ed-tech, Regional Multilingual</div>
+                    </div>
+                </div>
+                <div class="market-pill">
+                    <span class="market-flag">🇺🇸</span>
+                    <div class="market-info">
+                        <div class="market-name">United States</div>
+                        <div class="market-sub">US-based Creator Partnerships</div>
+                    </div>
+                </div>
+                <div class="market-pill">
+                    <span class="market-flag">🇪🇸</span>
+                    <div class="market-info">
+                        <div class="market-name">Spain</div>
+                        <div class="market-sub">Spanish-market Influencer Campaigns</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS BAR -->
+    <div class="stats-bar">
+        <div class="stat-item">
+            <div class="stat-num">80M+</div>
+            <div class="stat-label">Organic Views Generated</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-num">40%</div>
+            <div class="stat-label">Increase in Showroom Walk-ins</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-num">7+</div>
+            <div class="stat-label">Language faceless content created</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-num">3</div>
+            <div class="stat-label">Global Markets</div>
+        </div>
+    </div>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+        <p class="section-eyebrow">Professional Experience</p>
+        <h2 class="section-title">Where I've <em>Made an Impact</em></h2>
+        <div class="section-divider"></div>
+        <div class="experience-grid">
+            <div class="exp-card">
+                <div class="exp-header">
+                    <div class="exp-company">Sunny Diamonds</div>
+                    <span class="exp-badge">Featured Campaign</span>
+                </div>
+
+                <div class="exp-role">Trivandrum Expo Influencer Campaign</div>
+                <div class="exp-duration">Luxury Jewellery · Festive Campaign</div>
+
+                <ul class="exp-highlights">
+                    <li><strong>Objective:</strong> Drive showroom walk-ins and increase festive footfall in the Trivandrum market.</li>
+
+                    <li><strong>Strategy:</strong> Partnered with a <strong>390K follower local city influencer</strong> to target high-intent regional audiences.</li>
+
+                    <li><strong>Execution:</strong>
+                        <br>→ Onboarded and managed influencer end-to-end
+                        <br>→ Negotiated deal at <strong>₹25K vs ₹40K budget (37.5% cost saving)</strong>
+                        <br>→ Managed briefing, content planning, and posting
+                        <br>→ Coordinated shoot and <strong>ornament selection</strong>
+                    </li>
+
+                    <li><strong>Results:</strong>
+                        <br>→ <strong>225K+ views</strong>
+                        <br>→ <strong>40% increase in showroom walk-ins</strong>
+                        <br>→ Delivered strong ROI with reduced campaign spend
+                    </li>
+                </ul>
+            </div>
+            <div class="exp-card">
+                <div class="exp-header">
+                    <div class="exp-company">Airlearn</div>
+                    <span class="exp-badge">Growth & Influencer</span>
+                </div>
+
+                <div class="exp-role">Influencer Marketing & Creator Ecosystem</div>
+                <div class="exp-duration">Ed-tech · Global Markets</div>
+
+                <ul class="exp-highlights">
+
+                    <li><strong>Objective:</strong> Drive app installs and large-scale user acquisition through influencer marketing and content distribution.</li>
+
+                    <li><strong>Owned Faceless Content Network:</strong>
+                        <br>→ Built and scaled <strong>24 faceless pages from scratch</strong>
+                        <br>→ Generated <strong>80M+ organic views</strong>
+                        <br>→ Achieved <strong>0 → 1M reach within first month</strong>
+                        <br>→ Managed content strategy, scripting, and team execution
+                    </li>
+
+                    <li><strong>Influencer & UGC Ecosystem:</strong>
+                        <br>→ Managed <strong>21 face influencers</strong>
+                        <br>→ Managed <strong>10+ UGC creators</strong>
+                        <br>→ Collaborated with <strong>110+ Instagram & TikTok pages</strong>
+                        <br>→ Led outreach, negotiation, onboarding, and execution
+                        <br>→ Managed <strong>$12,000+ in influencer deals</strong>
+                    </li>
+
+                    <li><strong>Outcome:</strong>
+                        <br>→ Built scalable creator ecosystem for app growth
+                        <br>→ Delivered high-volume content driving installs and engagement
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- INFLUENCER ACTIVATIONS -->
+    <section id="activations" style="background: var(--dark2);">
+        <p class="section-eyebrow">Campaign Work</p>
+        <h2 class="section-title">Influencer <em>Activations</em></h2>
+        <div class="section-divider"></div>
+        <p style="font-size:0.88rem; color:#aaa; max-width:600px; margin-bottom:3rem; line-height:1.;">
+            A selection of real influencer campaigns executed for <strong style="color:var(--off-white)">Sunny Diamonds</strong>; a luxury jewellery brand across festive seasons, showroom launches, and cultural moments.
+        </p>
+
+        <!-- Campaign Filter Tabs -->
+
+
+        <style>
+            .activation-grid {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 1.5rem;
+            }
+
+            .activation-card {
+                background: var(--dark);
+                border: 1px solid rgba(201, 168, 76, 0.12);
+                border-radius: 4px;
+                overflow: hidden;
+                transition: border-color 0.3s, transform 0.3s;
+            }
+
+            .activation-card:hover {
+                border-color: var(--gold);
+                transform: translateY(-4px);
+            }
+
+            .activation-card.hidden {
+                display: none;
+            }
+
+            .activation-header {
+                padding: 1.25rem 1.25rem 0.75rem;
+                border-bottom: 1px solid rgba(201, 168, 76, 0.08);
+            }
+
+            .activation-campaign {
+                font-size: 0.65rem;
+                letter-spacing: 0.15em;
+                text-transform: uppercase;
+                color: var(--gold);
+                margin-bottom: 0.3rem;
+            }
+
+            .activation-handle {
+                font-family: 'Playfair Display', serif;
+                font-size: 1rem;
+                font-weight: 700;
+                color: var(--off-white);
+            }
+
+            .activation-body {
+                padding: 1rem 1.25rem 1.25rem;
+            }
+
+            .activation-deliverables {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.4rem;
+                margin-bottom: 1rem;
+            }
+
+            .deliv-tag {
+                font-size: 0.68rem;
+                padding: 0.25rem 0.6rem;
+                background: rgba(201, 168, 76, 0.08);
+                border: 1px solid rgba(201, 168, 76, 0.2);
+                border-radius: 2px;
+                color: #bbb;
+            }
+
+            .activation-date {
+                font-size: 0.72rem;
+                color: var(--muted);
+                margin-bottom: 1rem;
+            }
+
+            .activation-links {
+                display: flex;
+                gap: 0.5rem;
+                flex-wrap: wrap;
+            }
+
+            .activation-link {
+                font-size: 0.7rem;
+                padding: 0.35rem 0.75rem;
+                border: 1px solid rgba(201, 168, 76, 0.3);
+                border-radius: 2px;
+                color: var(--gold);
+                text-decoration: none;
+                transition: all 0.2s;
+                letter-spacing: 0.05em;
+            }
+
+            .activation-link:hover {
+                background: var(--gold);
+                color: var(--dark);
+            }
+
+            @media (max-width: 900px) {
+                .activation-grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+        </style>
+
+        <div class="activation-grid">
+
+            <!-- MACRO -->
+            <div class="activation-card">
+                <div class="activation-header">
+                    <div class="activation-campaign">Macro Influencer Campaign</div>
+                    <div class="activation-handle">@its_trivandrum</div>
+                </div>
+                <div class="activation-body">
+                    <div class="activation-deliverables">
+                        <span class="deliv-tag">📹 Reel</span>
+                        <span class="deliv-tag">🏙 City Audience</span>
+                    </div>
+                    <div class="activation-date">225K+ Views · March Campaign</div>
+                    <div class="activation-links">
+                        <a class="activation-link" href="https://www.instagram.com/reel/DVAvdNQEVHC/" target="_blank">▶ View Campaign</a>
+                        <a class="activation-link" href="https://www.instagram.com/its_trivandrum/" target="_blank">👤 Creator</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PONGAL -->
+            <div class="activation-card">
+                <div class="activation-header">
+                    <div class="activation-campaign">🌾 Pongal Campaign</div>
+                    <div class="activation-handle">@gayu_sri_offl</div>
+                </div>
+                <div class="activation-body">
+                    <div class="activation-deliverables">
+                        <span class="deliv-tag">📹 Reel x2</span>
+                        <span class="deliv-tag">🎯 Festive Targeting</span>
+                    </div>
+                    <div class="activation-date">Jan – Feb Campaign</div>
+                    <div class="activation-links">
+                        <a class="activation-link" href="https://www.instagram.com/reel/DTemoK7inwN/" target="_blank">▶ View Reel</a>
+                        <a class="activation-link" href="https://www.instagram.com/gayu_sri_offl/" target="_blank">👤 Creator</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CHRISTMAS -->
+            <div class="activation-card">
+                <div class="activation-header">
+                    <div class="activation-campaign">🎄 Christmas Campaign</div>
+                    <div class="activation-handle">@vasundhara_srinath</div>
+                </div>
+                <div class="activation-body">
+                    <div class="activation-deliverables">
+                        <span class="deliv-tag">📹 Reel</span>
+                        <span class="deliv-tag">🎁 Seasonal Push</span>
+                    </div>
+                    <div class="activation-date">December Campaign</div>
+                    <div class="activation-links">
+                        <a class="activation-link" href="https://www.instagram.com/reel/DSmylZfAhrb/" target="_blank">▶ View Reel</a>
+                        <a class="activation-link" href="https://www.instagram.com/vasundhara_srinath/" target="_blank">👤 Creator</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AKSHAYA TRITIYA -->
+            <div class="activation-card">
+                <div class="activation-header">
+                    <div class="activation-campaign">✨ Akshaya Tritiya Campaign</div>
+                    <div class="activation-handle">Multi Creator Campaign</div>
+                </div>
+
+                <div class="activation-body">
+                    <div class="activation-deliverables">
+                        <span class="deliv-tag">📹 Multiple Reels</span>
+                        <span class="deliv-tag">💰 High-Intent Festival</span>
+                    </div>
+
+                    <div class="activation-date">April Campaign</div>
+
+
+                    <div class="activation-links" style="margin-top:10px;">
+                        <a class="activation-link" href="https://www.instagram.com/reel/DW_pu3Zgv2g/" target="_blank">▶ Reel 1</a>
+                        <a class="activation-link" href="https://www.instagram.com/p/DXEi1UTiFOs/" target="_blank">▶ Reel 2</a>
+                        <a class="activation-link" href="https://www.instagram.com/p/DXHPt5EEUSA/" target="_blank">▶ Reel 3</a>
+                        <a class="activation-link" href="https://www.instagram.com/p/DXJzf-Jkz68/" target="_blank">▶ Reel 4</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        </div>
+    </section>
+
+    <!-- WHAT I DO -->
+    <section id="services" class="services-section">
+        <p class="section-eyebrow">Capabilities</p>
+        <h2 class="section-title">What I <em>Bring to the Table</em></h2>
+        <div class="section-divider"></div>
+        <div class="services-grid">
+
+            <div class="service-card">
+                <div class="service-icon">🎯</div>
+                <div class="service-title">Creator Discovery & Outreach</div>
+                <div class="service-desc">Identifying the right influencers for each campaign; from macro to micro, and executing targeted outreach strategies that convert. Experienced with India, US, and Spain-based creators.</div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🤝</div>
+                <div class="service-title">Negotiations & Onboarding</div>
+                <div class="service-desc">Managing end-to-end creator relationships including rate negotiations, contract management, deliverable timelines, and brand brief communication to ensure smooth onboarding.</div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🎬</div>
+                <div class="service-title">Content Coordination</div>
+                <div class="service-desc">Overseeing influencer-led shoots, photos, reels, and long-form video; ensuring every piece of content meets brand guidelines and platform-specific best practices.</div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">📊</div>
+                <div class="service-title">Campaign Performance Tracking</div>
+                <div class="service-desc">Monitoring campaign KPIs, analyzing content performance across platforms, and using data to refine influencer selection and content strategy for ongoing improvement.</div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🌐</div>
+                <div class="service-title">Multilingual Content Strategy</div>
+                <div class="service-desc">Developing and executing content across 8+ languages, enabling brands to authentically reach diverse regional and international audiences without losing brand voice.</div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">💎</div>
+                <div class="service-title">Luxury Brand Marketing</div>
+                <div class="service-desc">Crafting influencer and social strategies that uphold the prestige and aesthetic standards expected of luxury brands, from jewellery to high-end lifestyle categories.</div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- MARKETS -->
+    <section id="markets" class="markets-section">
+        <p class="section-eyebrow">Global Reach</p>
+        <h2 class="section-title">Markets I've <em>Worked In</em></h2>
+        <div class="section-divider"></div>
+        <div class="markets-grid">
+
+            <div class="market-card">
+                <span class="flag">🇮🇳</span>
+                <h3>India</h3>
+                <p>Deep experience managing campaigns across luxury jewellery, ed-tech, and regional sectors. Multilingual execution spanning Hindi, Malayalam, Tamil, and more across both metro and regional markets.</p>
+            </div>
+
+            <div class="market-card">
+                <span class="flag">🇺🇸</span>
+                <h3>United States</h3>
+                <p>Worked with US-based influencers and creators, navigating different content cultures, platform algorithms, and audience behaviours to execute campaigns that resonate with American audiences.</p>
+            </div>
+
+            <div class="market-card">
+                <span class="flag">🇪🇸</span>
+                <h3>Spain</h3>
+                <p>Managed Spain-based influencer partnerships, understanding the nuances of Spanish creator ecosystems and delivering brand-consistent campaigns for Spanish-market audiences.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+        <p class="section-eyebrow">Skills & Tools</p>
+        <h2 class="section-title">My <em>Toolkit</em></h2>
+        <div class="section-divider"></div>
+        <div class="skills-layout">
+            <div>
+                <div class="skills-group">
+                    <div class="skills-group-title">Core Competencies</div>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Influencer Marketing</span>
+                        <span class="skill-tag">Creator Partnerships</span>
+                        <span class="skill-tag">Campaign Execution</span>
+                        <span class="skill-tag">UGC Strategy</span>
+                        <span class="skill-tag">Luxury Brand Marketing</span>
+                        <span class="skill-tag">Social Media Strategy</span>
+                        <span class="skill-tag">Content Planning</span>
+                        <span class="skill-tag">BTL Marketing</span>
+                        <span class="skill-tag">Vendor Management</span>
+                        <span class="skill-tag">Team Leadership</span>
+                        <span class="skill-tag">Multilingual Campaigns</span>
+                        <span class="skill-tag">Negotiations</span>
+                        <span class="skill-tag">Performance Analysis</span>
+                    </div>
+                </div>
+                <div class="skills-group">
+                    <div class="skills-group-title">Languages</div>
+                    <div class="skill-tags">
+                        <span class="skill-tag">English</span>
+                        <span class="skill-tag">Hindi</span>
+                        <span class="skill-tag">Malayalam</span>
+                        <span class="skill-tag">Tamil</span>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <div class="skills-group">
+                    <div class="skills-group-title">Platforms & Tools</div>
+                    <div class="tools-list">
+                        <span class="tool-chip">Instagram</span>
+                        <span class="tool-chip">YouTube</span>
+                        <span class="tool-chip">TikTok</span>
+                        <span class="tool-chip">Facebook</span>
+                        <span class="tool-chip">Pinterest</span>
+                        <span class="tool-chip">Google My Business</span>
+                        <span class="tool-chip">Canva</span>
+                        <span class="tool-chip">Post Bridge</span>
+                        <span class="tool-chip">Leonardo AI</span>
+                        <span class="tool-chip">GMass</span>
+                        <span class="tool-chip">Zoho</span>
+                        <span class="tool-chip">Google Sheets</span>
+                        <span class="tool-chip">Excel</span>
+                        <span class="tool-chip">Analytics Tools</span>
+                    </div>
+                </div>
+                <div class="skills-group" style="margin-top:2rem;">
+                    <div class="skills-group-title">Education</div>
+                    <div style="font-size:0.85rem; line-height:1.9; color:#aaa;">
+                        <div><span style="color:var(--off-white)">MBA</span> — HR & Marketing</div>
+                        <div style="font-size:0.75rem; color:var(--muted)">MS Ramaiah College, Bangalore · 2020–2022</div>
+                        <br>
+                        <div><span style="color:var(--off-white)">B.Com</span> — International Business</div>
+                        <div style="font-size:0.75rem; color:var(--muted)">Sree Narayana Guru College, Coimbatore · 2017–2020</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact-section" style="background:var(--dark2);">
+        <p class="section-eyebrow">Let's Connect</p>
+        <h2 class="section-title">Open to <em>Opportunities</em> in the UAE & Beyond</h2>
+        <div class="section-divider" style="margin:1rem auto 1.5rem;"></div>
+        <p style="font-size:0.9rem; color:#aaa; max-width:500px; margin:0 auto; line-height:1.8;">
+            I'm actively seeking roles in Influencer Marketing, Digital Marketing, or Brand Management, particularly in the UAE. Let's talk about how I can contribute to your brand's growth.
+        </p>
+        <div class="contact-grid">
+            <a class="contact-item" href="mailto:vishnudarshan2k@gmail.com">
+                <span class="contact-icon">✉️</span>
+                vishnudarshan2k@gmail.com
+            </a>
+            <a class="contact-item" href="tel:+919745893735">
+                <span class="contact-icon">📞</span>
+                +91 97458 93735
+            </a>
+            <a class="contact-item" href="https://www.linkedin.com/in/vishnu-darshan-97532419a/" target="_blank">
+                <span class="contact-icon">🔗</span>
+                LinkedIn Profile
+            </a>
+        </div>
+        </sect
